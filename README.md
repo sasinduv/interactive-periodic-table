@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Interactive Periodic Table
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A student- and university-friendly interactive Periodic Table of Elements built with **React**, **TypeScript**, and **Vite**, configured for static deployment on **GitHub Pages**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **18-Column Periodic Table Grid**: Displays all 118 elements with period/group placement, `s`-, `p`-, `d`-, and `f`-block filtering, Lanthanide/Actinide rows, and Group 3 (`La–Ac`) convention indicators.
+- **Periodic Trend Exploration**: Switch between chemical categories, valence electrons, Pauling electronegativity, atomic radius (pm), and first ionization energy (kJ/mol), with a colorblind-safe palette toggle.
+- **Live Inspector & Bohr Model**: Preview elements via hover, focus, search, atomic number slider (`Z`), or arrow keys (`←` `↑` `↓` `→`), complete with an inline SVG Bohr shell model that highlights the outermost shell.
+- **Temperature Phase Explorer**: Adjust temperature in Kelvin (`0 K` to `6000 K`, with a room-temperature reset) to inspect solid, liquid, and gas transitions.
+- **Dedicated Element Detail Page (`#/element/:atomicNumber`)**: Opens a deeper reference view with electron configurations, oxidation states, successive ionization energies, specimen photography, and links to external chemistry resources.
+- **Build-Time Data Validation**: `scripts/validate-data.mjs` checks that `src/data/elements.json` has unique atomic numbers, no overlapping grid coordinates, and electron shell counts that sum to `Z`.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework & Tooling**: React, TypeScript, Vite, Oxlint
+- **Routing**: `react-router` (`HashRouter` for GitHub Pages subpath compatibility)
+- **Styling**: CSS Grid and custom stylesheets (`src/styles/periodic-table.css`, `src/App.css`, `src/index.css`)
+- **CI/CD**: GitHub Actions (`.github/workflows/deploy.yml`)
 
-## Expanding the Oxlint configuration
+## Data & External APIs
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- **Local Dataset (`src/data/elements.json`)**: Generated via `scripts/generate-elements.mjs` and validated before builds, keeping `null` for unmeasured superheavy properties rather than inventing values.
+- **External Research & Specimen Sources** (fetched on demand on element detail pages; no image files are bundled locally):
+  - `Bowserinator/Periodic-Table-JSON`
+  - Wikipedia REST API
+  - PubChem PUG-View API & NIST Atomic Spectra links
