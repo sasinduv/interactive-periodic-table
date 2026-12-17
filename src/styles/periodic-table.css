@@ -1,0 +1,59 @@
+.ptable-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.ptable-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(46px, 1fr));
+  grid-template-rows: repeat(7, minmax(52px, auto)) 14px repeat(2, minmax(52px, auto));
+  gap: 4px;
+  min-width: 900px;
+}
+
+/* Keeps your live inspector card inside the classic Group 3–12 gap */
+.ptable-inspector {
+  grid-column: 3 / 13;
+  grid-row: 1 / 4;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.element-tile {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 6px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #0f172a;
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.element-tile:hover {
+  transform: scale(1.08);
+  z-index: 5;
+}
+
+.element-tile[data-selected='true'] {
+  outline: 2.5px solid #0f172a;
+  z-index: 10;
+}
+
+.element-tile[data-dimmed='true'] {
+  opacity: 0.22;
+}
+
+.element-tile[data-missing='true'] {
+  border-style: dashed;
+  border-color: #94a3b8;
+}
