@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Navigate, Route, Routes } from 'react-router';
 import rawDataset from './data/elements.json';
 import type {
   ElementData,
@@ -9,6 +10,7 @@ import type {
 } from './types/element';
 import { ElementTile } from './components/ElementTile';
 import { InspectorCard } from './components/InspectorCard';
+import { ElementDetailPage } from './pages/ElementDetailPage';
 import { formatMetric, getPhaseAtTemperature } from './utils/chemistry';
 import {
   COLORBLIND_GRADIENT,
@@ -18,7 +20,7 @@ import {
 import './styles/periodic-table.css';
 import './App.css';
 
-const dataset = rawDataset as PeriodicDataset;
+const dataset = rawDataset as unknown as PeriodicDataset;
 const ROOM_TEMP_K = Math.round(dataset.metadata.temperatureStandardK);
 
 function moveSelectionByArrow(
@@ -50,7 +52,7 @@ function moveSelectionByArrow(
   return candidates[0];
 }
 
-export function App() {
+function PeriodicTablePage() {
   const sortedElements = useMemo(
     () => [...dataset.elements].sort((a, b) => a.atomicNumber - b.atomicNumber),
     [],
@@ -178,7 +180,7 @@ export function App() {
                   showPhaseBadge={!isRoomTemp}
                   isSelected={el.atomicNumber === selectedElement.atomicNumber}
                   isDimmed={!matchesBlock || !matchesSearch}
-                  onSelect={setSelectedZ}
+                  onPreview={setSelectedZ}
                 />
               );
             })}
@@ -241,7 +243,10 @@ export function App() {
 
           <label className="control-group">
             <span>
-              Atomic Number (Z) — <strong>#{selectedElement.atomicNumber} {selectedElement.symbol}</strong>
+              Atomic Number (Z) —{' '}
+              <strong>
+                #{selectedElement.atomicNumber} {selectedElement.symbol}
+              </strong>
             </span>
             <input
               type="range"
@@ -308,10 +313,20 @@ export function App() {
             {dataset.metadata.radiusType} · Group 3 convention:{' '}
             {dataset.metadata.group3Convention}
           </span>
-          <span>Tip: Use ← ↑ ↓ → arrow keys to step across elements</span>
+          <span>Click any tile for full research profile · Use ← ↑ ↓ → to preview</span>
         </footer>
       </div>
     </main>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<PeriodicTablePage />} />
+      <Route path="/element/:atomicNumber" element={<ElementDetailPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

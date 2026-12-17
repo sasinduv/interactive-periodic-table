@@ -3,6 +3,8 @@ import type { ElementData, StpPhase } from '../types/element';
 import { formatElectronCount, formatMass, getPlacementExplainer } from '../utils/chemistry';
 import { CATEGORY_LABELS, formatOxidationStates, PHASE_LABELS } from '../utils/display';
 import { BohrModel } from './BohrModel';
+import { Link } from 'react-router';
+
 
 interface InspectorCardProps {
   element: ElementData;
@@ -17,6 +19,7 @@ const VALENCE_BASIS_NOTES: Record<ElementData['valenceBasis'], string> = {
   'outer-s-filled-d': 'outer s (filled d core)',
   'f-block-convention': 'group convention',
 };
+
 
 export const InspectorCard: FC<InspectorCardProps> = ({
   element,
@@ -53,6 +56,13 @@ export const InspectorCard: FC<InspectorCardProps> = ({
           Valence Count: <strong>{formatElectronCount(element.valenceElectrons)}</strong>{' '}
           <span className="muted-inline">({VALENCE_BASIS_NOTES[element.valenceBasis]})</span>
         </p>
+        <Link
+          to={`/element/${element.atomicNumber}`}
+          className="btn-nav"
+          style={{ marginTop: '0.5rem', fontSize: '0.72rem', padding: '0.3rem 0.6rem' }}
+        >
+          Full Profile &amp; Research Data →
+        </Link>
       </div>
 
       <div className="inspector-center">

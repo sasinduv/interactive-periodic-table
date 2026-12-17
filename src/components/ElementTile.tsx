@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { Link } from 'react-router';
 import type { ElementData, PaletteMode, StpPhase, TrendMetric } from '../types/element';
 import { getTileBackground } from '../utils/chemistry';
 import { formatTrendTileLabel, getTrendValue, PHASE_LABELS } from '../utils/display';
@@ -11,7 +12,7 @@ interface ElementTileProps {
   showPhaseBadge: boolean;
   isSelected: boolean;
   isDimmed: boolean;
-  onSelect: (atomicNumber: number) => void;
+  onPreview: (atomicNumber: number) => void;
 }
 
 const PHASE_SHORT: Record<StpPhase, string> = {
@@ -29,14 +30,14 @@ export const ElementTile: FC<ElementTileProps> = ({
   showPhaseBadge,
   isSelected,
   isDimmed,
-  onSelect,
+  onPreview,
 }) => {
   const isMissing = trend !== 'category' && getTrendValue(element, trend) === null;
   const backgroundColor = getTileBackground(element, trend, palette);
 
   return (
-    <button
-      type="button"
+    <Link
+      to={`/element/${element.atomicNumber}`}
       className="element-tile"
       data-selected={isSelected}
       data-dimmed={isDimmed}
@@ -45,10 +46,11 @@ export const ElementTile: FC<ElementTileProps> = ({
         gridRow: element.gridRow,
         gridColumn: element.gridColumn,
         backgroundColor,
+        textDecoration: 'none',
       }}
-      onClick={() => onSelect(element.atomicNumber)}
-      aria-label={`${element.name}, atomic number ${element.atomicNumber}, ${PHASE_LABELS[phase]}`}
-      aria-pressed={isSelected}
+      onMouseEnter={() => onPreview(element.atomicNumber)}
+      onFocus={() => onPreview(element.atomicNumber)}
+      aria-label={`Open full profile for ${element.name}, atomic number ${element.atomicNumber}, ${PHASE_LABELS[phase]}`}
     >
       <span className="tile-top">
         <span className="tile-z">{element.atomicNumber}</span>
@@ -60,6 +62,6 @@ export const ElementTile: FC<ElementTileProps> = ({
       </span>
       <span className="tile-symbol">{element.symbol}</span>
       <span className="tile-value">{formatTrendTileLabel(element, trend)}</span>
-    </button>
+    </Link>
   );
 };

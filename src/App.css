@@ -303,3 +303,274 @@
   font-size: 0.76rem;
   color: #64748b;
 }
+
+.detail-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.detail-pager {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-nav:hover {
+  background: #f1f5f9;
+}
+
+.btn-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.hero-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.hero-z {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.hero-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.35rem;
+}
+
+.hero-symbol {
+  color: #2563eb;
+}
+
+.hero-mass {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.specimen-figure {
+  margin: 0.85rem 0;
+}
+
+.specimen-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+}
+
+.specimen-caption {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.specimen-attr {
+  color: #64748b;
+}
+
+.specimen-fallback {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #475569;
+}
+
+.fallback-sym {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.fallback-z {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+}
+
+.specimen-fallback p {
+  font-size: 0.78rem;
+  margin: 0.6rem 0 0;
+}
+
+.detail-bohr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.external-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.ext-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.section-heading {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.sub-heading {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.detail-prose {
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+.detail-callout {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  background: #f1f5f9;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.data-table th {
+  width: 36%;
+  color: #475569;
+  font-weight: 600;
+}
+
+.compact-table th,
+.compact-table td {
+  padding: 0.32rem 0.45rem;
+  font-size: 0.76rem;
+}
+
+.ie-chart-wrap {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.ie-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-caption {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.ie-table-scroll {
+  overflow-x: auto;
+}
+
+.research-accordion {
+  margin-top: 0.6rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.research-accordion summary {
+  padding: 0.5rem 0.75rem;
+  background: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
